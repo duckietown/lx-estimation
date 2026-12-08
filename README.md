@@ -125,7 +125,7 @@ dts stack up -H ROBOT_NAME ros2/duckiebot
 ```
 
 The histogram lane filter of this exercise detects the lane markings itself from the camera images, so the
-lane-following demo stack (`dts stack up -H ROBOT_NAME ros2-core/default`) is not needed.
+`ros2/duckiebot` stack is all it needs; no lane-following demo has to run.
 
 
 ### 💻 Testing 
