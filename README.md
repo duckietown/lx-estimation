@@ -81,15 +81,15 @@ This will build a docker image with your code compiled inside - you should see y
 In order to test your code in the Duckiematrix you will need a virtual robot. You can create one with the command:
 
 ```
-dts duckiebot virtual create --type duckiebot --configuration DB21J [VBOT]
+dts duckiebot virtual create --type duckiebot --configuration DB21J ROBOT_NAME
 ```
 
-where `[VBOT]` can be anything you like (but remember it for later).
+where `ROBOT_NAME` can be anything you like (but remember it for later).
 
 Then you can start your virtual robot with the command:
 
 ```
-dts duckiebot virtual start [VBOT]
+dts duckiebot virtual start ROBOT_NAME
 ```
 
 You should see it with a status `Booting` and finally `Ready` if you look at `dts fleet discover`: 
@@ -97,14 +97,14 @@ You should see it with a status `Booting` and finally `Ready` if you look at `dt
 ```
      | Hardware |   Type    | Model |  Status  | Hostname 
 ---  | -------- | --------- | ----- | -------- | ---------
-[VBOT] |  virtual | duckiebot | DB21J |  Ready   | [VBOT].local
+ROBOT_NAME |  virtual | duckiebot | DB21J |  Ready   | ROBOT_NAME.local
 ```
 
 Now bring up the ROS 2 stack of the virtual robot (camera, wheel encoders, wheels driver). Virtual robots
 still boot the ROS 1 stack by themselves; the ROS 2 stack is started explicitly for now:
 
 ```
-dts stack up -H [VBOT] ros2/duckiebot
+dts stack up -H ROBOT_NAME ros2/duckiebot
 ```
 
 Now that your virtual robot is ready you can start the Duckiematrix. From this exercise directory do:
